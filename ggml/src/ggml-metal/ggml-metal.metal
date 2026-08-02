@@ -6241,7 +6241,6 @@ template [[host_name("kernel_fwht_f32_64")]]  kernel kernel_fwht_t kernel_fwht_f
 template [[host_name("kernel_fwht_f32_128")]] kernel kernel_fwht_t kernel_fwht_f32<128>;
 template [[host_name("kernel_fwht_f32_256")]] kernel kernel_fwht_t kernel_fwht_f32<256>;
 template [[host_name("kernel_fwht_f32_512")]] kernel kernel_fwht_t kernel_fwht_f32<512>;
-
 kernel void kernel_flash_attn_ext_q8_0_to_f16(
         constant ggml_metal_kargs_flash_attn_ext_q8_0_to_f16 & args,
         device const char * k,
@@ -6278,6 +6277,7 @@ kernel void kernel_flash_attn_ext_q8_0_to_f16(
         dst[i] = half4(float4(qs[i])*d);
     }
 }
+
 constant bool FC_flash_attn_ext_pad_has_mask [[function_constant(FC_FLASH_ATTN_EXT_PAD + 0)]];
 
 constant int32_t FC_flash_attn_ext_pad_ncpsg [[function_constant(FC_FLASH_ATTN_EXT_PAD + 25)]];
